@@ -1,23 +1,27 @@
 variable "project" {
-    default = "roboshop"
+  type    = string
+  default = "roboshop"
 }
 
 variable "environment" {
-    default = "dev"
+  type    = string
+  default = "dev"
 }
 
 variable "app_version" {
-    default = "v3"
+  type    = string
+  default = "v3"
 }
 
 variable "component" {
-    type = string
+  type = string
 }
 
 variable "domain_name" {
-    default = "daws90s.shop"
+  type    = string
+  default = "daws90s.shop"
 }
 
 variable "rule_priority" {
-    #type = string
+  type = number
 }
