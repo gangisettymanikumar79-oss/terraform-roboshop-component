@@ -39,16 +39,16 @@ resource "terraform_data" "main" {
 }
 
 
-resource "aws_ec2_instance_state" "main" {
+/* resource "aws_ec2_instance_state" "main" {
   instance_id = aws_instance.main.id
   state       = "stopped"
-  depends_on = [terraform_data.main ]
+  depends_on = [terraform_data.main]
 }
 
 resource "aws_ami_from_instance" "main" {
   name               = "${local.common_name}-${var.app_version}-${aws_instance.main.id}"
   source_instance_id = aws_instance.main.id
-  depends_on = [ aws_ec2_instance_state.main ]
+  depends_on = [aws_ec2_instance_state.main]
 
    tags = merge(
         {
@@ -59,7 +59,7 @@ resource "aws_ami_from_instance" "main" {
 }
 
 resource "aws_launch_template" "main" {
-  name = "${local.common_name}-main"
+  name = "${local.common_name}"
 
   image_id = aws_ami_from_instance.main.id # AMI ID
 
@@ -102,8 +102,8 @@ resource "aws_launch_template" "main" {
 }
 
 resource "aws_lb_target_group" "main" {
-  name     = "${local.common_name}-main"
-  port     = 8080
+  name     = "${local.common_name}"
+  port     = var.component == "frontend" ? "80" : "8080"
   protocol = "HTTP"
   vpc_id   = local.vpc_id
   deregistration_delay = 30
@@ -112,14 +112,14 @@ resource "aws_lb_target_group" "main" {
     healthy_threshold = 2
     interval = 10
     matcher = "200-299"
-    path = "/health"
-    port = 8080
+    path = var.component == "frontend" ? "/" : "/health"
+    port = var.component == "frontend" ? "80" : "8080"
     protocol = "HTTP"
     timeout = 5
     unhealthy_threshold = 2
   }
 }
-
+ */
 
 /* resource "aws_autoscaling_group" "catalogue" {
   name                      = "${local.common_name}-catalogue"
@@ -207,3 +207,4 @@ resource "terraform_data" "catalogue_delete" {
     command = "aws ec2 terminate-instances --instance-ids ${aws_instance.catalogue.id}"
   }
 } */
+ 
