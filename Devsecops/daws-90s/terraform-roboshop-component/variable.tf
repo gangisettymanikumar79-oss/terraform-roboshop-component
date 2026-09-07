@@ -1,6 +1,5 @@
 variable "project" {
     default = "roboshop"
-
 }
 
 variable "environment" {
@@ -11,21 +10,14 @@ variable "app_version" {
     default = "v3"
 }
 
- /* variable "zone_id" {
-    default = "Z04044114R8X5UCWP928"
-  
-} */
-
-variable "domain_name" {
-    default = "manikumar.online"
-  
-} 
 variable "component" {
     type = string
-  
+}
+
+variable "domain_name" {
+    default = "daws90s.shop"
 }
 
 variable "rule_priority" {
-
-
+    #type = string
 }
