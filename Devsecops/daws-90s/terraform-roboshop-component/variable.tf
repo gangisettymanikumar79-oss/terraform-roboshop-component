@@ -20,10 +20,12 @@ variable "domain_name" {
     default = "manikumar.online"
   
 } 
-
-
-
 variable "component" {
     type = string
   
+}
+
+variable "rule_priority" {
+
+
 }
